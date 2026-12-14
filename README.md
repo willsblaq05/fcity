@@ -5,6 +5,8 @@ independent concept demo and is not affiliated with or operated by Furniture
 City Nigeria. Product names, prices, contact details, and availability are
 illustrative.
 
+The application and its Vite configuration live in [`frontend/`](./frontend/).
+
 ## Features
 
 - Responsive showroom homepage, category catalogue, and product detail pages.
@@ -24,6 +26,7 @@ or real checkout. The cart is an enquiry list, not an order or payment flow.
 ## Local development
 
 ```sh
+cd frontend
 npm ci
 npm run dev
 ```
@@ -33,12 +36,13 @@ The development server prints its local URL when ready.
 ## Validation and production build
 
 ```sh
+cd frontend
 npm run typecheck
 npm run build
 npm run preview
 ```
 
-The production output is written to `dist/`. `npm run build` runs the
+The production output is written to `frontend/dist/`. `npm run build` runs the
 TypeScript project build before Vite creates the static site.
 
 ## Main routes
@@ -57,7 +61,7 @@ Unknown routes show the custom not-found page.
 
 Vercel can deploy this as a static Vite project:
 
-1. Import the Git repository into Vercel.
+1. Import the Git repository into Vercel and set the Root Directory to `frontend`.
 2. Select the Vite framework preset (or leave it auto-detected).
 3. Use `npm run build` as the build command and `dist` as the output directory.
 4. Deploy; no environment variables or server-side functions are required.

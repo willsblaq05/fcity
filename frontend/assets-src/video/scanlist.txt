@@ -1,0 +1,8 @@
+file 'scan1.jpg'
+file 'scan2.jpg'
+file 'scan3.jpg'
+file 'scan4.jpg'
+file 'scan5.jpg'
+file 'scan6.jpg'
+file 'scan7.jpg'
+file 'scan8.jpg'

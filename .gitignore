@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+*.local
+*.tsbuildinfo
+.DS_Store
+*.log
+.env
+.env.*
+!.env.example
+.vercel
+_ig.html
+frontend/qa/__*.html
+frontend/qa/preview/
+frontend/src/assets/brand/wordmark-light.webp
