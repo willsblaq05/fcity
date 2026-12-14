@@ -40,7 +40,10 @@ export const products: readonly Product[] = [
     materials: ['Bouclé upholstery', 'Kiln-dried hardwood frame', 'High-resilience foam'],
     inStock: true,
     featured: true,
-    tags: ['popular-pick', 'sofa', 'living'],
+    /* No `popular-pick`: the Featured section already shows this sofa, and a
+       card that appears in two grids on one page repeats its photograph. The
+       Popular Picks copy promises "Four", so four tags it is. */
+    tags: ['sofa', 'living'],
   },
   {
     id: 'p-chair-accent-pattern',

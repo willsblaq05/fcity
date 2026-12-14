@@ -1,6 +1,5 @@
 import { Container } from '../components/ui/Container';
 import { Section } from '../components/ui/Section';
-import { ButtonLink } from '../components/ui/ButtonLink';
 
 export interface PageShellProps {
   title: string;
@@ -43,28 +42,5 @@ export function PageShell({ title, eyebrow, intro, children }: PageShellProps) {
         </Section>
       )}
     </>
-  );
-}
-
-/**
- * Honest placeholder for routes whose real content arrives in a later phase.
- *
- * Deliberately not a fake page: it says exactly what is missing and offers a
- * working route back, so the demo never looks broken during a walkthrough.
- */
-export function PagePlaceholder({ title, phase }: { title: string; phase: string }) {
-  return (
-    <PageShell
-      eyebrow={`Scheduled for ${phase}`}
-      title={title}
-      intro="This route is wired into the layout and navigation already. The content is built in a later phase of this proposal."
-    >
-      <div className="rounded-lg border border-dashed border-border-strong bg-surface-muted px-6 py-10 text-center">
-        <p className="text-sm text-text-muted">Nothing to show here yet.</p>
-        <ButtonLink to="/" className="mt-5" variant="outline" size="sm">
-          Back to the homepage
-        </ButtonLink>
-      </div>
-    </PageShell>
   );
 }

@@ -6,6 +6,10 @@
  * supplies approved wording. Having it in one place means a copy pass is a
  * single-file edit rather than a search across seven components.
  *
+ * The four room moods are *not* owned here: they live in `inspiration.ts`
+ * and are mapped in below, because the same four spaces also drive the
+ * Inspiration page, and the two surfaces must never disagree.
+ *
  * ─────────────────────────────────────────────────────────────────────────
  * ⚠ PROVISIONAL DEMO COPY.
  *   Nothing below is an official Furniture City slogan, claim or promise.
@@ -13,6 +17,8 @@
  *   wording before the site is presented as the business's own.
  * ─────────────────────────────────────────────────────────────────────────
  */
+
+import { inspiration } from './inspiration';
 
 export interface StyledSpace {
   slug: string;
@@ -85,7 +91,9 @@ export const home = {
     cta: { label: 'Visit us', to: '/contact' },
     secondaryCta: { label: 'About the showroom', to: '/about' },
     /** Asset-registry key — the showroom-floor frame with a person in it. */
-    image: 'dining-wide-a',
+    // `living-wide-c`, not `dining-wide-a`: the dining frame is already the
+    // dining category tile, and no photograph may appear twice on one page.
+    image: 'living-wide-c',
     imageAlt: 'The Furniture City showroom floor, styled for browsing',
   },
 
@@ -104,35 +112,19 @@ export const home = {
     cta: { label: 'Start an enquiry', to: '/contact' },
   },
 
-  /** Four room moods — concept list from the brief. */
-  spaces: [
-    {
-      slug: 'modern-living',
-      name: 'Modern Living',
-      blurb: 'Clean lines, dark accents, one confident pattern.',
-      image: 'console-art',
-      to: '/inspiration?space=modern-living',
-    },
-    {
-      slug: 'warm-minimalism',
-      name: 'Warm Minimalism',
-      blurb: 'Few pieces, soft neutrals, nothing shouting.',
-      image: 'bedroom-wide-a',
-      to: '/inspiration?space=warm-minimalism',
-    },
-    {
-      slug: 'contemporary-dining',
-      name: 'Contemporary Dining',
-      blurb: 'A table that works for weeknights and for company.',
-      image: 'dining-wide-b',
-      to: '/inspiration?space=contemporary-dining',
-    },
-    {
-      slug: 'relaxed-bedroom',
-      name: 'Relaxed Bedroom',
-      blurb: 'Low profiles, layered bedding, warm light.',
-      image: 'bedroom-wide-b',
-      to: '/inspiration?space=relaxed-bedroom',
-    },
-  ] satisfies StyledSpace[],
+  /**
+   * Four room moods — concept list from the brief.
+   *
+   * Mapped from `inspiration.ts`, which owns the slug, name, blurb, image and
+   * deep link for each mood along with the section copy the Inspiration page
+   * needs. Only the homepage fields are projected here so `StyledSpace` stays
+   * the contract for this file.
+   */
+  spaces: inspiration.spaces.map(({ slug, name, blurb, image, to }) => ({
+    slug,
+    name,
+    blurb,
+    image,
+    to,
+  })) satisfies StyledSpace[],
 } as const;

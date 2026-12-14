@@ -5,7 +5,9 @@ import { DesignSystem } from './routes/preview/DesignSystem';
 import { HomePage } from './routes/HomePage';
 import { ProductDetailPage } from './routes/ProductDetailPage';
 import { ShopPage } from './routes/ShopPage';
-import { PagePlaceholder } from './layout/PageShell';
+import { InspirationPage } from './routes/InspirationPage';
+import { AboutPage } from './routes/AboutPage';
+import { ContactPage } from './routes/ContactPage';
 import { NotFound } from './routes/NotFound';
 import { CommerceProvider } from './state/CommerceContext';
 
@@ -35,18 +37,13 @@ export function App() {
               {/* Product links resolve against the shared sample product data. */}
               <Route path="/product/:slug" element={<ProductDetailPage />} />
 
-              {/* Inspiration and business pages remain honest placeholders until
-                  their phase lands; catalogue browsing is implemented in Phase 5. */}
+              {/* Inspiration and the business pages are real routes now — each
+                  owns its copy in `data/`, and `/inspiration` reads `?space=`
+                  to scroll to a look. */}
               <Route path="/shop" element={<ShopPage />} />
-              <Route
-                path="/inspiration"
-                element={<PagePlaceholder title="Inspiration" phase="Phase 5" />}
-              />
-              <Route path="/about" element={<PagePlaceholder title="About us" phase="Phase 5" />} />
-              <Route
-                path="/contact"
-                element={<PagePlaceholder title="Contact" phase="Phase 5" />}
-              />
+              <Route path="/inspiration" element={<InspirationPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/contact" element={<ContactPage />} />
 
               <Route path="*" element={<NotFound />} />
             </Routes>

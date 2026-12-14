@@ -1,6 +1,7 @@
 import { AnnouncementBar } from './AnnouncementBar';
 import { Header } from './Header';
 import { Footer } from './Footer';
+import { ScrollToTop } from './ScrollToTop';
 
 /**
  * The single layout for every route.
@@ -25,6 +26,11 @@ export function MainLayout({ children }: { children: React.ReactNode }) {
       <AnnouncementBar />
 
       <Header />
+
+      {/* Before the outlet on purpose: its layout effect must run ahead of
+          the incoming page's effects, so a route that scrolls to an anchor
+          still gets the last word. */}
+      <ScrollToTop />
 
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}
