@@ -13,8 +13,6 @@ export interface VideoMediaProps {
    */
   label?: string;
   decorative?: boolean;
-  /** Keep the poster without mounting video on constrained layouts. */
-  enabled?: boolean;
   /** Slot framing. Source is 9:16; wide slots crop, never stretch. */
   ratio?: 'wide' | 'landscape' | 'video' | 'auto';
   /** `none` for below-the-fold footage; the hero uses `auto`. */
@@ -49,7 +47,6 @@ export function VideoMedia({
   poster,
   label,
   decorative = false,
-  enabled = true,
   ratio = 'wide',
   preload = 'auto',
   className,
@@ -75,7 +72,7 @@ export function VideoMedia({
     if (attempt && typeof attempt.catch === 'function') attempt.catch(() => undefined);
   }, [reducedMotion, ready]);
 
-  const showVideo = enabled && !failed && !reducedMotion;
+  const showVideo = !failed && !reducedMotion;
 
   return (
     <div

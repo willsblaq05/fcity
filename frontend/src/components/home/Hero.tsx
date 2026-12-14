@@ -5,7 +5,6 @@ import { Container } from '../ui/Container';
 import { ButtonLink } from '../ui/ButtonLink';
 import { Reveal } from '../ui/Reveal';
 import { VideoMedia } from '../media/VideoMedia';
-import { useMediaQuery } from '../../hooks/useMediaQuery';
 
 /**
  * Hero.
@@ -24,7 +23,6 @@ import { useMediaQuery } from '../../hooks/useMediaQuery';
  */
 export function Hero() {
   const { hero } = home;
-  const allowVideo = useMediaQuery('(min-width: 768px)');
 
   return (
     <section className="grid overflow-hidden bg-espresso" aria-labelledby="hero-heading">
@@ -32,7 +30,6 @@ export function Hero() {
         src={heroVideo}
         poster={heroPoster}
         decorative
-        enabled={allowVideo}
         ratio="auto"
         className="col-start-1 row-start-1 h-[72svh] max-h-[760px] min-h-[520px] w-full md:h-[78svh]"
       />

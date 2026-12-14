@@ -43,34 +43,58 @@ Copy-Item (Join-Path $PSScriptRoot '__shot.html') (Join-Path $dist '__shot.html'
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 Add-Type -AssemblyName System.Drawing
 
-# name, width, height, scrollY, uiButtonLabel
+# name, width, height, scrollY, uiButtonLabel, route, selector
+#   route — hash route under test; default "#/" (the homepage since Phase 4)
+#   sel   — when set, scrolls that element to the top INSTEAD of scrollY, so
+#           homepage sections can be captured without magic pixel offsets
 $shots = @(
-  @('d_top',   1440, 1000,    0, ''),
-  @('d_type',  1440, 1000, 1500, ''),
-  @('d_low',   1440, 1000, 3200, ''),
-  @('d_media', 1440, 1000, 4100, ''),
-  @('m_top',    390,  900,    0, ''),
-  @('m_mid',    390,  900, 1500, ''),
-  @('m_low',    390,  900, 3400, ''),
-  @('ui_drawer',1440, 900, 2400, 'Open drawer'),
-  @('ui_dialog',1440, 900, 2400, 'Open dialog'),
-  @('ui_toast', 1440, 900, 2400, 'Fire a toast'),
-  # Phase 3 — shared shell
-  @('c_menu',    1440, 900,    0, 'Categories'),
-  @('c_search',  1440, 900,    0, 'Search'),
-  @('c_cart',    1440, 900,    0, 'Enquiry list'),
-  @('c_wish',    1440, 900,    0, 'Saved pieces'),
-  @('c_nav',      390, 900,    0, 'Open menu')
+  # Phase 2 — design system (moved off "/" to "#/design-system" in Phase 4)
+  @('d_top',    1440, 1000,    0, '', '#/design-system', ''),
+  @('d_type',   1440, 1000, 1500, '', '#/design-system', ''),
+  @('d_low',    1440, 1000, 3200, '', '#/design-system', ''),
+  @('d_media',  1440, 1000, 4100, '', '#/design-system', ''),
+  @('m_top',     390,  900,    0, '', '#/design-system', ''),
+  @('m_mid',     390,  900, 1500, '', '#/design-system', ''),
+  @('m_low',     390,  900, 3400, '', '#/design-system', ''),
+  @('ui_drawer',1440,  900, 2400, 'Open drawer', '#/design-system', ''),
+  @('ui_dialog',1440,  900, 2400, 'Open dialog', '#/design-system', ''),
+  @('ui_toast', 1440,  900, 2400, 'Fire a toast', '#/design-system', ''),
+  # Phase 3 — shared shell (exercised on the homepage)
+  @('c_menu',   1440,  900,    0, 'Categories', '#/', ''),
+  @('c_search', 1440,  900,    0, 'Search', '#/', ''),
+  @('c_cart',   1440,  900,    0, 'Enquiry list', '#/', ''),
+  @('c_wish',   1440,  900,    0, 'Saved pieces', '#/', ''),
+  @('c_nav',     390,  900,    0, 'Open menu', '#/', ''),
+  # Phase 4 — homepage, one shot per section (desktop 1440 / mobile 390)
+  @('h_hero',      1440, 1000, 0, '', '#/', 'main > section:nth-of-type(1)'),
+  @('h_categories',1440, 1000, 0, '', '#/', 'main > section:nth-of-type(2)'),
+  @('h_featured',  1440, 1000, 0, '', '#/', 'main > section:nth-of-type(3)'),
+  @('h_editorial', 1440, 1000, 0, '', '#/', 'main > section:nth-of-type(4)'),
+  @('h_popular',   1440, 1000, 0, '', '#/', 'main > section:nth-of-type(5)'),
+  @('h_brand',     1440, 1000, 0, '', '#/', 'main > section:nth-of-type(6)'),
+  @('h_spaces',    1440, 1000, 0, '', '#/', 'main > section:nth-of-type(7)'),
+  @('h_enquiry',   1440, 1000, 0, '', '#/', 'main > section:nth-of-type(8)'),
+  @('hm_hero',      390,  900, 0, '', '#/', 'main > section:nth-of-type(1)'),
+  @('hm_categories',390,  900, 0, '', '#/', 'main > section:nth-of-type(2)'),
+  @('hm_featured',  390,  900, 0, '', '#/', 'main > section:nth-of-type(3)'),
+  @('hm_editorial', 390,  900, 0, '', '#/', 'main > section:nth-of-type(4)'),
+  @('hm_popular',   390,  900, 0, '', '#/', 'main > section:nth-of-type(5)'),
+  @('hm_brand',     390,  900, 0, '', '#/', 'main > section:nth-of-type(6)'),
+  @('hm_spaces',    390,  900, 0, '', '#/', 'main > section:nth-of-type(7)'),
+  @('hm_enquiry',   390,  900, 0, '', '#/', 'main > section:nth-of-type(8)')
 )
 
 foreach ($s in $shots) {
   $name = $s[0]; $w = $s[1]; $h = $s[2]; $y = $s[3]; $ui = $s[4]
+  $route = if ($s.Length -gt 5 -and $s[5]) { $s[5] } else { '#/' }
+  $sel = if ($s.Length -gt 6) { $s[6] } else { '' }
   $raw = Join-Path $OutDir "$name`_raw.png"
   if (Test-Path $raw) { Remove-Item $raw -Force }
 
   # Never narrower than Chrome's 512px floor; the iframe supplies the real width.
   $winW = [Math]::Max($w, 520)
-  $url = "$BaseUrl/__shot.html?w=$w&h=$h&y=$y"
+  $url = "$BaseUrl/__shot.html?w=$w&h=$h&y=$y&route=" + [uri]::EscapeDataString($route)
+  if ($sel) { $url += '&sel=' + [uri]::EscapeDataString($sel) }
   if ($ui) { $url += '&ui=' + [uri]::EscapeDataString($ui) }
 
   # Renamed from `$args`, which is a PowerShell automatic variable.
