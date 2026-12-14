@@ -240,11 +240,13 @@ a text-only match silently skipped every header action.
    neutralising the footer is a one-line change and a decision for the client
    conversation.
 
-4. **Nav links point at placeholder routes.** `/shop`, `/inspiration`,
-   `/about` and `/contact` render `PagePlaceholder`, which states honestly which
-   phase will fill them. Catalogue and product detail are deliberately *not*
-   stubbed, because their routes are filter/slug driven and a placeholder would
-   misrepresent them.
+4. **Nav links pointed at placeholder routes — since resolved.** `/shop`,
+   `/inspiration`, `/about` and `/contact` rendered `PagePlaceholder`, which
+   stated honestly which phase would fill them. All four now render real
+   content, and `PagePlaceholder` has been removed from `layout/PageShell.tsx`.
+   Catalogue and product detail were deliberately *not* stubbed while the
+   others were, because their routes are filter/slug driven and a placeholder
+   would have misrepresented them.
 
 ### Carried forward from Phase 1 — still unanswered
 

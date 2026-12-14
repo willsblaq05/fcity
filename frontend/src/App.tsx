@@ -8,6 +8,7 @@ import { ShopPage } from './routes/ShopPage';
 import { InspirationPage } from './routes/InspirationPage';
 import { AboutPage } from './routes/AboutPage';
 import { ContactPage } from './routes/ContactPage';
+import { EnquiryPage } from './routes/EnquiryPage';
 import { NotFound } from './routes/NotFound';
 import { CommerceProvider } from './state/CommerceContext';
 
@@ -44,6 +45,9 @@ export function App() {
               <Route path="/inspiration" element={<InspirationPage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/contact" element={<ContactPage />} />
+
+              {/* Destination of the cart drawer's "Continue to enquiry". */}
+              <Route path="/enquiry" element={<EnquiryPage />} />
 
               <Route path="*" element={<NotFound />} />
             </Routes>

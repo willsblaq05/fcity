@@ -101,6 +101,14 @@ foreach ($s in $shots) {
   $chromeArgs = @(
     '--headless=new', '--disable-gpu', '--hide-scrollbars',
     '--no-first-run', '--no-default-browser-check',
+    # Reveal fades sections in via IntersectionObserver, which only evaluates
+    # during rendering steps. Headless paints while the page loads but not
+    # after the harness's late programmatic scroll, so a scrolled-to section
+    # header would be captured at opacity 0 — a convincing but fake "missing
+    # heading". Reduced motion is the supported path that renders every
+    # Reveal visible on first paint (Reveal checks prefers-reduced-motion),
+    # which also stabilises the hero against whichever video frame is showing.
+    '--force-prefers-reduced-motion',
     '--virtual-time-budget=15000',
     "--window-size=$winW,$h",
     "--screenshot=$raw",

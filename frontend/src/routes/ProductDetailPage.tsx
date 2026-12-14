@@ -12,7 +12,7 @@ import { Section } from '../components/ui/Section';
 import { categories } from '../data/navigation';
 import { anyImage } from '../data/images';
 import { getProductBySlug, products } from '../data/products';
-import { site } from '../data/site';
+import { whatsappConfigured, whatsappHref } from '../lib/whatsapp';
 import { useCommerce } from '../state/CommerceContext';
 import { useToast } from '../components/ui/Toast';
 import type { Product } from '../types';
@@ -103,14 +103,8 @@ function ProductActions({
   onWishlistToggle?: () => void;
 }) {
   const availableInSample = product.inStock;
-  const whatsappConfigured =
-    !site.whatsapp.placeholder && /^\d{8,15}$/.test(site.whatsapp.number);
-
-  const whatsappHref = whatsappConfigured
-    ? `https://wa.me/${site.whatsapp.number}?text=${encodeURIComponent(
-        `Hello, I'm interested in ${product.name}. ${window.location.origin}${window.location.pathname}#/product/${encodeURIComponent(product.slug)}`,
-      )}`
-    : undefined;
+  const productUrl = `${window.location.origin}${window.location.pathname}#/product/${encodeURIComponent(product.slug)}`;
+  const whatsappTarget = whatsappHref(`Hello, I'm interested in ${product.name}. ${productUrl}`);
 
   return (
     <div className="mt-7 border-t border-border pt-6">
@@ -163,9 +157,9 @@ function ProductActions({
           {isWishlisted ? 'Saved for later' : 'Save for later'}
         </Button>
 
-        {whatsappHref ? (
+        {whatsappTarget ? (
           <a
-            href={whatsappHref}
+            href={whatsappTarget}
             target="_blank"
             rel="noreferrer noopener"
             aria-label={`Enquire about ${product.name} on WhatsApp — opens in a new tab`}

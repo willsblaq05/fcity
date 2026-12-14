@@ -147,7 +147,7 @@ export function CartDrawer({
             <p className="mt-2 text-xs leading-relaxed text-text-subtle">
               Product subtotal only. No delivery fees, taxes or payment are included.
             </p>
-            <ButtonLink to="/contact" size="lg" fullWidth className="mt-5">
+            <ButtonLink to="/enquiry" size="lg" fullWidth className="mt-5">
               Continue to enquiry
             </ButtonLink>
             <ButtonLink to={browseTo} variant="outline" fullWidth className="mt-2">
